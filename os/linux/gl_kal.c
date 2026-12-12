@@ -1629,11 +1629,7 @@ kalIndicateStatusAndComplete(IN P_GLUE_INFO_T prGlueInfo, IN WLAN_STATUS eStatus
 			cfg80211_chandef_create(&chan, prChannel, NL80211_CHAN_HT20);
 
 			/* CFG80211 indication */
-#if KERNEL_VERSION(5, 15, 0) <= LINUX_VERSION_CODE
-			cfg80211_ch_switch_notify(prGlueInfo->prDevHandler, &chan, 0, 0);
-#else
-			cfg80211_ch_switch_notify(prGlueInfo->prDevHandler, &chan);
-#endif
+			cfg80211_ch_switch_notify(prGlueInfo->prDevHandler, &chan, 0);
 		}
 		kal_fallthrough;
 	default:
