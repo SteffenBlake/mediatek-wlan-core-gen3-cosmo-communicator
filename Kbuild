@@ -37,7 +37,7 @@ WLAN_CHIP_ID := MT6631
 CONFIG_MTK_WIFI_PKT_OFLD_SUPPORT=y
 CONFIG_MTK_WIFI_APF_SUPPORT=y
 
-DRIVER_BUILD_DATE=$(shell date +%Y%m%d%H%M%S)
+DRIVER_BUILD_DATE := $(shell git -C $(KO_CODE_PATH) show -s --format=%cd --date=format:%Y%m%d%H%M%S HEAD)
 ccflags-y += -DDRIVER_BUILD_DATE='"$(DRIVER_BUILD_DATE)"'
 
 ccflags-y += -DLINUX -D$(WLAN_CHIP_ID)
@@ -108,7 +108,7 @@ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/pmic/include/
 
 ifeq ($(WLAN_CHIP_ID), MT6631)
 # temp disable emi_mpu on these platforms since it is not ready
-ifneq ($(filter "CONSYS_6775" "CONSYS_6771", $(CONFIG_MTK_COMBO_CHIP)),)
+ifneq ($(filter CONSYS_6775 CONSYS_6771, $(CONFIG_MTK_COMBO_CHIP)),)
 ccflags-y += -DCFG_ENABLE_EMI_MPU=0
 else
 ccflags-y += -DCFG_ENABLE_EMI_MPU=1

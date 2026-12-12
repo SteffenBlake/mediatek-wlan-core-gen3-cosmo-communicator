@@ -573,10 +573,7 @@ static ssize_t procRoamWrite(struct file *file, const char __user *buffer,
 	UINT_32 u4CopySize = sizeof(aucProcBuf);
 
 	kalMemSet(aucProcBuf, 0, u4CopySize);
-	if (u4CopySize >= count+1)
-		u4CopySize = count;
-	else
-		u4CopySize = u4CopySize - 1;
+	u4CopySize = min_t(size_t, count, sizeof(aucProcBuf) - 1);
 
 	if (copy_from_user(aucProcBuf, buffer, u4CopySize)) {
 		pr_err("error of copy from user\n");
@@ -650,10 +647,7 @@ static ssize_t procCountryWrite(struct file *file, const char __user *buffer,
 	UINT_32 u4CopySize = sizeof(aucProcBuf);
 
 	kalMemSet(aucProcBuf, 0, u4CopySize);
-	if (u4CopySize >= count+1)
-		u4CopySize = count;
-	else
-		u4CopySize = u4CopySize - 1;
+	u4CopySize = min_t(size_t, count, sizeof(aucProcBuf) - 1);
 
 	if (copy_from_user(aucProcBuf, buffer, u4CopySize)) {
 		pr_err("error of copy from user\n");
@@ -746,7 +740,7 @@ static ssize_t procWifiCfgWrite(struct file *file, const char __user *buffer, si
 	prAdapter = g_prGlueInfo_proc->prAdapter;
 	kalMemSet(aucProcBuf, 0, u4CopySize);
 
-	u4CopySize = (u4CopySize >= count + 1) ? count : u4CopySize - 1;
+	u4CopySize = min_t(size_t, count, sizeof(aucProcBuf) - 1);
 
 	if (!u4CopySize || copy_from_user(aucProcBuf, buffer, u4CopySize)) {
 		pr_err("error of copy from user\n");
