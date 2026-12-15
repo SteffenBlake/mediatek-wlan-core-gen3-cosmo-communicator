@@ -507,11 +507,11 @@ enum VCORE_ACTION_T {
 #endif /*CONFIG_WAKELOCK*/
 
 #else
-#define KAL_WAKE_LOCK_INIT(_prAdapter, _prWakeLock, _pcName)
-#define KAL_WAKE_LOCK_DESTROY(_prAdapter, _prWakeLock)
-#define KAL_WAKE_LOCK(_prAdapter, _prWakeLock)
-#define KAL_WAKE_LOCK_TIMEOUT(_prAdapter, _prWakeLock, _u4Timeout)
-#define KAL_WAKE_UNLOCK(_prAdapter, _prWakeLock)
+#define KAL_WAKE_LOCK_INIT(_prAdapter, _prWakeLock, _pcName) do { } while (0)
+#define KAL_WAKE_LOCK_DESTROY(_prAdapter, _prWakeLock) do { } while (0)
+#define KAL_WAKE_LOCK(_prAdapter, _prWakeLock) do { } while (0)
+#define KAL_WAKE_LOCK_TIMEOUT(_prAdapter, _prWakeLock, _u4Timeout) do { } while (0)
+#define KAL_WAKE_UNLOCK(_prAdapter, _prWakeLock) do { } while (0)
 #define KAL_WAKE_LOCK_ACTIVE(_prAdapter, _prWakeLock) FALSE
 #endif
 
@@ -561,8 +561,9 @@ enum VCORE_ACTION_T {
 		else \
 			pvAddr = kmalloc(u4Size, GFP_KERNEL);   \
 	} \
-	if (!pvAddr) \
+	if (!pvAddr) { \
 		ASSERT_NOMEM(); \
+	} \
 	pvAddr; \
 })
 #endif
