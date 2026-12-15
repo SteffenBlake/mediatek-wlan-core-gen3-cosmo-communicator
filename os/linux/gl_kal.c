@@ -4512,10 +4512,11 @@ INT_32 kalRequestFirmware(const PUINT_8 pucPath, PUINT_8 pucData, UINT_32 u4Size
 	* Android path: "/etc/firmware", "/vendor/firmware", "/firmware/image"
 	* Linux path: "/lib/firmware", "/lib/firmware/update"
 	*/
-	ret = request_firmware(&fw, pucPath, dev);
+	ret = firmware_request_nowarn(&fw, pucPath, dev);
 
 	if (ret != 0) {
-		DBGLOG(INIT, INFO, "kalRequestFirmware %s Fail, errno[%d]!!\n", pucPath, ret);
+		if (ret != -ENOENT)
+			DBGLOG(INIT, WARN, "Firmware %s: error %d\n", pucPath, ret);
 		pucData = NULL;
 		*pu4ReadSize = 0;
 		if (fw) {
